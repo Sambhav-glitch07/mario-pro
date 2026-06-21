@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Retro Pixel Platformer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="hud" class="hidden">
+            <div class="hud-item">SCORE: <span id="score-val">000000</span></div>
+            <div class="hud-item">COINS: <span id="coins-val">00</span></div>
+            <div class="hud-item">LIVES: <span id="lives-val">3</span></div>
+            <div class="hud-item">TIME: <span id="timer-val">300</span></div>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="ui-overlay">
+            <div id="menu-screen" class="screen">
+                <h1>RETRO RUNNER</h1>
+                <div class="controls-group">
+                    <label for="difficulty-select">DIFFICULTY:</label>
+                    <select id="difficulty-select">
+                        <option value="easy">EASY (5 LIVES)</option>
+                        <option value="normal" selected>NORMAL (3 LIVES)</option>
+                        <option value="hard">HARD (1 LIFE)</option>
+                    </select>
+                </div>
+                <div class="controls-group">
+                    <button id="theme-toggle">TOGGLE DARK MODE</button>
+                </div>
+                <button id="start-btn" class="menu-btn">START GAME</button>
+                <div class="high-score">HIGH SCORE: <span id="high-score-val">000000</span></div>
+            </div>
+
+            <div id="pause-screen" class="screen hidden">
+                <h2>GAME PAUSED</h2>
+                <button id="resume-btn" class="menu-btn">RESUME</button>
+            </div>
+
+            <div id="gameover-screen" class="screen hidden">
+                <h2 class="danger-text">GAME OVER</h2>
+                <button id="restart-btn" class="menu-btn">TRY AGAIN</button>
+            </div>
+
+            <div id="victory-screen" class="screen hidden">
+                <h2 class="victory-text">LEVEL COMPLETE!</h2>
+                <div id="final-stats"></div>
+                <button id="next-btn" class="menu-btn">PLAY AGAIN</button>
+            </div>
+        </div>
+
+        <div id="touch-controls" class="hidden">
+            <div class="d-pad">
+                <button id="btn-left" class="touch-btn">◀️</button>
+                <button id="btn-right" class="touch-btn">▶️</button>
+            </div>
+            <div class="action-pad">
+                <button id="btn-jump" class="touch-btn">JUMP</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
